@@ -1,0 +1,43 @@
+Stock photos from Unsplash (https://unsplash.com/license), free for commercial use.
+Source file on images.unsplash.com for each picture:
+
+hero  photo-1555126634-323283e090fa
+apelsin-fresh        photo-1600271886742-f049cd451bba
+bahor-salati         photo-1607532941433-304659e8198a
+baraka-burger        photo-1568901346375-23c9450c58cd
+baraka-kombo         photo-1594212699903-ec8a3eca50f5
+brauni               photo-1624353365286-3f8d62daad51
+chizkeyk             photo-1533134242443-d4fd215305ad
+choy                 photo-1564890369478-c89ca6d9cde9
+coca-cola            photo-1622483767028-3f66f32aef97
+dabl-chizburger      photo-1572802419224-296b0aeee0d9
+doner-rol            photo-1633321702518-7feccafb94d5
+fri                  photo-1576107232684-1279f390859f
+gril-set             photo-1555939594-58d7cb561ad1
+gril-tovuq           photo-1598515214211-89d3c73ae83b
+lagmon               photo-1555126634-323283e090fa
+limonad              photo-1621263764928-df1444c5e859
+mango-smuzi          photo-1546173159-315724a31696
+manti                photo-1563245372-f21724e3856d
+milksheyk            photo-1572490122747-3968b75cc699
+mol-shashlik         photo-1603360946369-dc9bb6258143
+oilaviy-set          photo-1610614819513-58e34989848b
+olov-burger          photo-1553979459-d2229ba7433b
+pahlava              photo-1617806501553-d3a6a3a7b227
+pishloqli-fri        photo-1573080496219-bb080dd4f877
+pita-shaurma         photo-1529006557810-274b9b2fc783
+qanotchalar          photo-1567620832903-9fc6debc209f
+qiyma-kabob          photo-1532636875304-0c89119d9b4d
+qovoq-shorva         photo-1476718406336-bb5a9690ee2a
+qovurma-lagmon       photo-1585032226651-759b368d7246
+sabzavotli-shorva    photo-1603105037880-880cd4edfb0d
+sezar                photo-1546793665-c74683f339c1
+somsa                photo-1601050690597-df0568f70950
+sovuq-latte          photo-1461023058943-07fcbe16d735
+steyk                photo-1600891964092-4316c288032e
+strips               photo-1562967914-608f82629710
+tiramisu             photo-1571877227200-a0d98ea607e9
+tovuq-savati         photo-1626645738196-c2a7c87a8f58
+tovuqli-burger       photo-1606755962773-d324e0a13086
+tovuqli-lavash       photo-1626700051175-6818013e1d4f
+toy-oshi             photo-1645177628172-a94c1f96e6db
