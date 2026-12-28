@@ -1,0 +1,340 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Onest';
+  src: url('./assets/fonts/onest-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range:
+    U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC,
+    U+2212;
+}
+@font-face {
+  font-family: 'Onest';
+  src: url('./assets/fonts/onest-latin-ext-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+100-130, U+132-151, U+154-17F, U+218-21B, U+1E9E;
+}
+@font-face {
+  font-family: 'Onest';
+  src: url('./assets/fonts/onest-cyrillic-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+2116;
+}
+/* Arial stretched to Onest's proportions, so text does not reflow when the font arrives. */
+@font-face {
+  font-family: 'Onest Fallback';
+  src: local('Arial');
+  size-adjust: 104%;
+  ascent-override: 93%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: 'Onest', 'Onest Fallback', system-ui, sans-serif;
+
+  /* The accent comes from src/data/restaurant.ts (see lib/theme.ts); these are defaults. */
+  --color-brand: #1f3fd6;
+  --color-on-brand: #ffffff;
+  --color-brand-text: #1f3fd6;
+  --color-brand-dark: color-mix(in oklab, var(--color-brand), black 20%);
+  --color-brand-tint: color-mix(in oklab, var(--color-brand) 9%, white);
+
+  --color-ink: #11152b;
+  --color-muted: #5c6277;
+  --color-line: #e6e7ed;
+  --color-mist: #f3f4f7;
+  --color-saffron: #ffc52e;
+  --color-turquoise: #1dbdb4;
+  --color-chili: #d92b1c;
+  --color-leaf: #0b7a4b;
+
+  --shadow-card: 0 10px 30px -12px rgb(17 21 43 / 0.18);
+  --shadow-float: 0 12px 40px -8px rgb(17 21 43 / 0.35);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  /* The page behind a dialog neither scrolls nor shifts when its scrollbar goes away. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    body {
+      padding-right: var(--scrollbar-width, 0);
+    }
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  button:not(:disabled),
+  label:has(input),
+  summary {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand-text);
+    outline-offset: 2px;
+  }
+  /* 16px stops iOS from zooming in when a field gets focus. */
+  input,
+  textarea {
+    font-size: 16px;
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1304px;
+  margin-inline: auto;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility field {
+  width: 100%;
+  height: 3rem;
+  border-radius: 0.875rem;
+  border: 1.5px solid transparent;
+  background-color: var(--color-mist);
+  padding-inline: 0.875rem;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+  &::placeholder {
+    color: var(--color-muted);
+  }
+  &:focus {
+    outline: none;
+    background-color: #fff;
+    border-color: var(--color-brand-text);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--color-chili);
+  }
+}
+
+@utility field-select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235c6277' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 7 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 0.875rem center;
+  background-repeat: no-repeat;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  border-radius: 1rem;
+  font-weight: 650;
+  transition:
+    background-color 0.15s,
+    scale 0.15s;
+  &:active:not(:disabled) {
+    scale: 0.98;
+  }
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  &:hover:not(:disabled) {
+    background: var(--color-brand-dark);
+  }
+}
+
+@utility btn-quiet {
+  background: var(--color-mist);
+  &:hover:not(:disabled) {
+    background: var(--color-line);
+  }
+}
+
+/* ---------------------------------------------------------------- Dialogs */
+
+/* In a layer, so utility classes on a dialog can override these. */
+@layer components {
+  /* Room for the floating cart bar, so it never covers the last links. */
+  @media (width < 80rem) {
+    body:has(.cart-bar) .site-footer {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+  }
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(17 21 43 / 0.5);
+    color: inherit;
+    overflow: hidden;
+    animation: fade-in 0.2s ease-out;
+
+    &[open] {
+      display: flex;
+    }
+    &::backdrop {
+      background: transparent;
+    }
+    &[data-state='closing'] {
+      animation: fade-out 0.2s ease-in forwards;
+    }
+  }
+
+  .panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    overflow: hidden;
+    outline: none;
+  }
+
+  .overlay-drawer {
+    justify-content: flex-end;
+    .panel {
+      width: min(100%, 29rem);
+      height: 100%;
+      animation: slide-from-right 0.32s var(--ease-out-soft);
+    }
+    &[data-state='closing'] .panel {
+      animation: slide-to-right 0.2s ease-in forwards;
+    }
+  }
+
+  .overlay-sheet {
+    align-items: flex-end;
+    justify-content: center;
+    .panel {
+      width: 100%;
+      max-height: calc(100dvh - 1.5rem);
+      border-radius: 1.75rem 1.75rem 0 0;
+      animation: slide-from-bottom 0.32s var(--ease-out-soft);
+    }
+    &[data-state='closing'] .panel {
+      animation: slide-to-bottom 0.2s ease-in forwards;
+    }
+    @media (width >= 48rem) {
+      align-items: center;
+      .panel {
+        width: auto;
+        max-height: min(46rem, calc(100dvh - 4rem));
+        border-radius: 1.75rem;
+        animation-name: pop-in;
+      }
+      &[data-state='closing'] .panel {
+        animation-name: pop-out;
+      }
+    }
+  }
+
+  .animate-in {
+    animation: fade-in 0.25s ease-out;
+  }
+  .animate-rise {
+    animation: slide-from-bottom 0.3s var(--ease-out-soft);
+  }
+  .animate-bump {
+    animation: bump 0.3s ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes slide-from-right {
+  from {
+    translate: 100% 0;
+  }
+}
+@keyframes slide-to-right {
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes slide-from-bottom {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes slide-to-bottom {
+  to {
+    translate: 0 100%;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes bump {
+  40% {
+    scale: 1.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
